@@ -1,0 +1,23 @@
+# Virtual Environment
+.venv/
+env/
+
+# Python cache
+__pycache__/
+*.pyc
+
+# Model files
+*.pkl
+
+# Images
+*.png
+
+# System files
+.DS_Store
+Thumbs.db
+
+# Large data (optional)
+X_train.csv
+X_test.csv
+y_train.csv
+y_test.csv

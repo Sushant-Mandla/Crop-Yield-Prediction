@@ -1,0 +1,58 @@
+
+HOW TO USE THE SAVED MODEL:
+
+1. LOADING THE MODEL:
+   ```python
+   import pickle
+   
+   with open('crop_yield_model.pkl', 'rb') as f:
+       model_package = pickle.load(f)
+   
+   loaded_model = model_package['model']
+   loaded_scaler = model_package['scaler']
+   feature_names = model_package['feature_names']
+   ```
+
+2. PREPARING INPUT DATA:
+   ```python
+   import pandas as pd
+   
+   # Create input features (must match feature_names)
+   new_data = pd.DataFrame({
+       'N': [50],
+       'P': [40],
+       'K': [30],
+       'temperature': [25.0],
+       'humidity': [75.0],
+       'ph': [6.5],
+       'rainfall': [100.0]
+   })
+   
+   # Normalize features using the scaler
+   normalized_data = loaded_scaler.transform(new_data)
+   ```
+
+3. MAKING PREDICTIONS:
+   ```python
+   predictions = loaded_model.predict(normalized_data)
+   print(f"Predicted Crop Type: {int(predictions[0])}")
+   ```
+
+4. ACCESSING MODEL INFORMATION:
+   ```python
+   # Get hyperparameters
+   hyperparameters = model_package['hyperparameters']
+   
+   # Get performance metrics
+   metrics = model_package['performance_metrics']
+   
+   # Get feature importance
+   importance = model_package['feature_importance']
+   ```
+
+KEY POINTS:
+- Always use the loaded scaler to normalize input features
+- Feature order must match: N, P, K, temperature, humidity, ph, rainfall
+- Output is crop type (0-21, representing 22 different crops)
+- Model expects normalized input (scaled using StandardScaler)
+- The model is saved as a complete package with all necessary components
